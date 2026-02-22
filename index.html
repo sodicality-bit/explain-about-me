@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>マイ・ポートフォリオ</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;700&display=swap');
+
+        :root {
+            --primary: #6366f1;
+            --secondary: #a855f7;
+            --bg-dark: #0a0a0c;
+        }
+
+        body {
+            font-family: 'Noto Sans JP', sans-serif;
+            background-color: var(--bg-dark);
+            color: #f8fafc;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* 軽量化した背景: プロフィールエリア用の色分け */
+        .section-profile {
+            background: linear-gradient(135deg, #1e1b4b 0%, #312e81 100%); /* 深い青紫系に変更 */
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* CSSのみの背景アニメーション (軽量) */
+        .bg-glow {
+            position: absolute;
+            width: 40vw;
+            height: 40vw;
+            background: radial-gradient(circle, rgba(99, 102, 241, 0.15) 0%, transparent 70%);
+            border-radius: 50%;
+            filter: blur(60px);
+            z-index: 0;
+            animation: move 20s infinite alternate ease-in-out;
+        }
+
+        @keyframes move {
+            from { transform: translate(-10%, -10%); }
+            to { transform: translate(20%, 20%); }
+        }
+
+        /* ガラスモフィズムの軽量化 */
+        .glass {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .glass:hover {
+            background: rgba(255, 255, 255, 0.07);
+            transform: translateY(-5px);
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+
+        /* テキストグラデーションと光るアニメーション */
+        .shiny-text {
+            background: linear-gradient(90deg, #818cf8, #c084fc, #818cf8);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: shine 4s linear infinite;
+        }
+
+        @keyframes shine {
+            to { background-position: 200% center; }
+        }
+
+        /* ふわふわ浮くアニメーションの強化 */
+        .float {
+            animation: floating 4s ease-in-out infinite;
+        }
+
+        @keyframes floating {
+            0%, 100% { transform: translateY(0) rotate(0); }
+            50% { transform: translateY(-15px) rotate(2deg); }
+        }
+
+        /* スクロール連動（CSSのみで可能な範囲） */
+        .reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.8s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .nav-glass {
+            background: rgba(10, 10, 12, 0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        /* 進行バーのカスタマイズ */
+        .progress-container {
+            width: 100%;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            cursor: pointer;
+            position: relative;
+            transition: height 0.2s ease;
+        }
+
+        .progress-container:hover {
+            height: 8px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #6366f1, #a855f7);
+            border-radius: 10px;
+            position: relative;
+            transition: width 0.1s linear;
+        }
+
+        /* 進行状況のドット */
+        .progress-fill::after {
+            content: '';
+            position: absolute;
+            right: -6px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 12px;
+            height: 12px;
+            background: #fff;
+            border-radius: 50%;
+            box-shadow: 0 0 10px rgba(168, 85, 247, 0.8);
+            opacity: 0;
+            transition: opacity 0.2s ease;
+        }
+
+        .progress-container:hover .progress-fill::after {
+            opacity: 1;
+        }
+
+        /* SVGアイコンのサイズ固定 */
+        .svg-icon { width: 24px; height: 24px; fill: currentColor; }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- ナビゲーション -->
+    <nav class="fixed top-0 w-full z-[100] px-6 py-4 flex justify-between items-center nav-glass">
+        <div class="text-xl font-bold tracking-tighter shiny-text">PORTFOLIO</div>
+        <div class="hidden md:flex space-x-8 font-medium text-sm">
+            <a href="#about" class="hover:text-indigo-400 transition-colors">自己紹介</a>
+            <a href="#media" class="hover:text-indigo-400 transition-colors">メディア</a>
+            <a href="#social" class="hover:text-indigo-400 transition-colors">SNS</a>
+        </div>
+        <button class="md:hidden text-slate-300"><i class="fas fa-bars"></i></button>
+    </nav>
+
+    <!-- ヒーロー / プロフィールセクション (背景色を変更) -->
+    <header id="about" class="section-profile min-h-screen flex flex-col justify-center items-center relative px-6 pt-20">
+        <div class="bg-glow top-10 left-10"></div>
+        <div class="bg-glow bottom-10 right-10" style="animation-delay: -5s; background: radial-gradient(circle, rgba(168, 85, 247, 0.15) 0%, transparent 70%);"></div>
+
+        <div class="text-center z-10">
+            <div class="relative inline-block mb-10">
+                <div class="absolute inset-0 bg-indigo-500 rounded-full blur-3xl opacity-30 animate-pulse"></div>
+                <img src="images/image2.jpg" alt="プロフィール" class="w-36 h-36 md:w-48 md:h-48 rounded-3xl border border-white/10 shadow-2xl float object-cover relative z-10">
+            </div>
+            
+            <h1 class="text-5xl md:text-7xl font-black mb-6 tracking-tight">
+                創造的な <span class="shiny-text">アイデンティティ</span>
+            </h1>
+            
+            <div class="glass p-8 rounded-3xl max-w-2xl mx-auto mb-10">
+                <p class="text-indigo-300 font-bold mb-2 tracking-widest uppercase text-sm">Profile</p>
+                <h2 class="text-3xl font-bold mb-4">Sodpion</h2>
+                <p class="text-slate-300 text-lg leading-relaxed">
+                    OSG H1D 34<br>
+                    物理が大好きです！<br>
+                    技術と感性を組み合わせて、新しい何かを作ることに情熱を注いでいます。
+                </p>
+            </div>
+            
+            <div class="flex flex-wrap gap-4 justify-center mb-12">
+                <a href="#media" class="px-8 py-3 bg-indigo-600 rounded-xl font-bold hover:bg-indigo-500 transition-all shadow-lg shadow-indigo-500/20">作品を見る</a>
+                <a href="#social" class="px-8 py-3 glass rounded-xl font-bold flex items-center">
+                    <i class="fas fa-paper-plane mr-2 text-indigo-400"></i> 連絡
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- メディアセクション -->
+    <section id="media" class="py-24 px-6 max-w-6xl mx-auto">
+        <div class="reveal text-center mb-16">
+            <h2 class="text-4xl font-bold mb-4">メディア配信</h2>
+            <div class="h-1 w-20 bg-indigo-500 mx-auto rounded-full"></div>
+        </div>
+
+        <div class="grid lg:grid-cols-5 gap-8 items-start">
+            <!-- プレイヤー -->
+            <div class="lg:col-span-3 glass p-6 md:p-8 rounded-3xl reveal">
+                <div class="flex flex-col sm:flex-row items-center space-y-6 sm:space-y-0 sm:space-x-8 mb-8">
+                    <img src="images/album_art.png" class="w-32 h-32 rounded-2xl object-cover shadow-xl">
+                    <div class="text-center sm:text-left">
+                        <span class="text-xs font-bold text-indigo-400 uppercase tracking-widest">Now Playing</span>
+                        <h3 class="text-2xl font-bold mt-1">テーマソング</h3>
+                        <p class="text-slate-500">Original Composition 001</p>
+                    </div>
+                </div>
+
+                <div class="bg-black/20 p-6 rounded-2xl">
+                    <!-- 進行バーエリア -->
+                    <div class="progress-container mb-2" id="audio-progress-container">
+                        <div class="progress-fill" id="audio-progress"></div>
+                    </div>
+                    <div class="flex justify-between text-[10px] text-slate-500 mb-6 font-mono">
+                        <span id="current-time">00:00</span>
+                        <span id="duration">00:00</span>
+                    </div>
+
+                    <div class="flex justify-center items-center space-x-10">
+                        <button class="text-slate-400 hover:text-white transition"><i class="fas fa-backward"></i></button>
+                        <button class="w-16 h-16 bg-indigo-600 text-white rounded-full flex items-center justify-center hover:scale-105 transition-all" id="play-pause-btn">
+                            <i class="fas fa-play text-xl" id="play-icon"></i>
+                        </button>
+                        <button class="text-slate-400 hover:text-white transition"><i class="fas fa-forward"></i></button>
+                    </div>
+                    <audio id="main-audio" src="music/Nocturne_of_Shimmering_Lights.mp3"></audio>
+                </div>
+            </div>
+
+            <!-- YouTube -->
+            <div class="lg:col-span-2 space-y-6 reveal">
+                <div class="glass overflow-hidden rounded-3xl">
+                    <div class="aspect-video bg-black">
+                        <iframe class="w-full h-full" src="https://www.youtube-nocookie.com/embed/TafdcuSD_Hs" frameborder="0" allowfullscreen></iframe>
+                    </div>
+                    <div class="p-5 text-sm">
+                        <p class="font-bold text-slate-200">製作記録 YouTube</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SNS -->
+    <section id="social" class="py-24 px-6 bg-indigo-950/20">
+        <div class="max-w-4xl mx-auto text-center">
+            <h2 class="text-xl font-bold mb-12 text-slate-500 uppercase tracking-[0.3em]">Social Links</h2>
+            <div class="flex justify-center gap-6 md:gap-10 mb-16">
+                <!-- Instagram -->
+                <a href="https://www.instagram.com/sodpion/" target="_blank" class="glass w-16 h-16 rounded-2xl flex items-center justify-center text-2xl hover:text-pink-500 hover:border-pink-500/50 transition-all">
+                    <i class="fab fa-instagram"></i>
+                </a>
+                <!-- Threads -->
+                <a href="https://www.threads.net/@sodpion" target="_blank" class="glass w-16 h-16 rounded-2xl flex items-center justify-center hover:bg-white hover:text-black transition-all">
+                    <svg class="svg-icon" viewBox="0 0 192 192"><path d="M141.537 88.9883C140.71 88.5919 139.87 88.2104 139.019 87.8451C137.537 60.5382 122.616 44.905 97.5619 44.905C82.9605 44.905 70.6746 50.4173 62.1481 60.3101C53.7554 70.0762 49.3371 83.6922 49.3371 99.1901C49.3371 114.613 53.7554 128.16 62.1481 137.892C70.6746 147.785 82.9605 153.297 97.5619 153.297C114.368 153.297 127.319 148.243 136.037 138.285C138.86 135.044 141.134 131.328 142.85 127.186L142.851 127.185C143.141 126.483 143.414 125.766 143.668 125.034C145.952 118.455 147.11 111.164 147.11 103.354V76.8444C147.11 58.0537 131.579 42.75 112.483 42.75C93.3868 42.75 77.8559 58.0537 77.8559 76.8444V76.8455C77.8559 79.5226 79.9169 81.6934 82.4586 81.6934C85.0004 81.6934 87.0613 79.5226 87.0613 76.8455V76.8444C87.0613 63.4883 98.4682 52.6167 112.483 52.6167C126.497 52.6167 137.904 63.4883 137.904 76.8444V103.354C137.904 109.125 137.13 114.509 135.586 119.183C135.433 119.645 135.263 120.099 135.078 120.547C134.137 122.812 132.891 124.842 131.334 126.621C124.78 134.111 114.777 137.94 97.5619 137.94C85.3414 137.94 76.3195 133.725 70.8226 127.34C64.6548 120.176 61.464 110.887 61.464 99.1901C61.464 87.4243 64.6548 78.0664 70.8226 70.8351C76.3195 64.4503 85.3414 60.235 97.5619 60.235C113.801 60.235 125.105 70.1833 126.316 86.8415C116.331 82.7207 104.99 80.6402 93.3361 80.6402C63.2201 80.6402 37.15 101.378 37.15 127.536C37.15 153.693 63.2201 174.43 93.3361 174.43C116.48 174.43 136.636 163.66 146.516 147.653C155.828 155.938 168.141 161 181.654 161C184.195 161 186.256 158.829 186.256 156.152C186.256 153.475 184.195 151.305 181.654 151.305C171.196 151.305 162.261 146.561 156.12 138.829C161.737 128.423 165.234 116.488 165.234 103.354V76.8444C165.234 48.0163 141.565 24.5 112.483 24.5C83.4005 24.5 59.7317 48.0163 59.7317 76.8444V76.8455C59.7317 79.5226 57.6708 81.6934 55.129 81.6934C52.5872 81.6934 50.5263 79.5226 50.5263 76.8455V76.8444C50.5263 42.9238 78.3371 15.3533 112.483 15.3533C146.629 15.3533 174.44 42.9238 174.44 76.8444V103.354C174.44 115.342 171.493 126.368 166.425 135.61C164.73 138.705 162.723 141.579 160.435 144.225C158.552 146.402 156.467 148.375 154.215 150.15C143.763 161.278 127.356 167.925 109.28 167.925H109.279C102.766 167.925 96.5367 166.907 90.7483 165.048C83.2755 162.648 76.5167 159.049 70.8242 154.55C60.2917 146.216 52.4187 134.829 48.5134 121.751C47.2403 117.487 46.5647 113.045 46.5647 108.485C46.5647 95.839 50.1587 84.4431 56.4082 74.9602C66.5204 59.6152 83.313 50.165 102.193 50.165C132.309 50.165 156.702 74.0747 156.702 103.354C156.702 114.735 153.28 125.131 147.508 133.561C145.47 136.538 143.116 139.223 140.505 141.603C140.098 141.974 139.676 142.331 139.24 142.673L139.239 142.674C131.107 149.034 120.739 152.88 109.279 152.88H109.28C103.731 152.88 98.4849 151.984 93.6355 150.373C87.4304 148.312 81.8227 145.029 77.0864 140.751C68.3242 132.831 61.769 122.029 58.5203 109.566C57.4608 105.502 56.8988 101.258 56.8988 96.8999C56.8988 84.8202 60.3168 73.9317 66.284 64.8722C75.2443 51.2464 90.089 42.75 106.903 42.75C133.435 42.75 155.006 63.8569 155.006 89.8152V103.354C155.006 103.354 155.006 103.354 155.006 103.355C155.006 106.032 152.945 108.203 150.403 108.203C147.861 108.203 145.8 106.032 145.8 103.355V89.8152C145.8 71.4939 130.655 56.6167 112.008 56.6167C93.3598 56.6167 78.2147 71.4939 78.2147 89.8152C78.2147 108.136 93.3598 123.013 112.008 123.013C116.327 123.013 120.457 122.199 124.225 120.722C124.516 120.608 124.814 120.486 125.118 120.355C125.12 120.354 125.122 120.353 125.125 120.352C128.01 119.102 130.686 117.411 133.085 115.362L133.085 115.361C133.266 115.207 133.444 115.05 133.619 114.889C135.918 112.784 137.824 110.272 139.267 107.418C140.75 104.484 141.537 101.206 141.537 99.1901V88.9883ZM93.3361 165.263C68.1818 165.263 46.3534 148.336 46.3534 127.536C46.3534 106.736 68.1818 89.8087 93.3361 89.8087C118.49 89.8087 140.319 106.736 140.319 127.536C140.319 148.336 118.49 165.263 93.3361 165.263Z"></path></svg>
+                </a>
+                <!-- X -->
+                <a href="https://x.com/sodpion" target="_blank" class="glass w-16 h-16 rounded-2xl flex items-center justify-center hover:bg-white hover:text-black transition-all">
+                    <svg class="svg-icon" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path></svg>
+                </a>
+                <!-- YouTube -->
+                <a href="https://www.youtube.com/@sod-sod8" target="_blank" class="glass w-16 h-16 rounded-2xl flex items-center justify-center text-2xl hover:bg-red-600 transition-all">
+                    <i class="fab fa-youtube"></i>
+                </a>
+            </div>
+            <p class="text-slate-600 text-xs">&copy; 2025 Creator Portfolio.</p>
+        </div>
+    </section>
+
+    <script>
+        // スクロール検知の軽量化 (Intersection Observer)
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // 音楽プレイヤー
+        const audio = document.getElementById('main-audio');
+        const playBtn = document.getElementById('play-pause-btn');
+        const playIcon = document.getElementById('play-icon');
+        const progress = document.getElementById('audio-progress');
+        const progressCont = document.getElementById('audio-progress-container');
+        const currTime = document.getElementById('current-time');
+        const durTime = document.getElementById('duration');
+
+        let playing = false;
+        playBtn.onclick = () => {
+            if (playing) {
+                audio.pause();
+                playIcon.className = 'fas fa-play';
+            } else {
+                audio.play();
+                playIcon.className = 'fas fa-pause';
+            }
+            playing = !playing;
+        };
+
+        audio.ontimeupdate = () => {
+            if (audio.duration) {
+                const p = (audio.currentTime / audio.duration) * 100;
+                progress.style.width = p + '%';
+            }
+            const fmt = s => Math.floor(s/60).toString().padStart(2,'0')+':'+Math.floor(s%60).toString().padStart(2,'0');
+            currTime.innerText = fmt(audio.currentTime);
+            if (!isNaN(audio.duration)) durTime.innerText = fmt(audio.duration);
+        };
+
+        progressCont.onclick = (e) => {
+            const width = progressCont.clientWidth;
+            const clickX = e.offsetX;
+            const duration = audio.duration;
+            audio.currentTime = (clickX / width) * duration;
+        };
+    </script>
+</body>
+</html>
